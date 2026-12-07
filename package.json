@@ -8,12 +8,21 @@
     "instagram-clear": "bin/instagram-clear.js",
     "igclear": "bin/instagram-clear.js"
   },
-  "files": ["bin", "src", "skill", "README.md", "LICENSE"],
-  "engines": { "node": ">=20" },
+  "files": [
+    "bin",
+    "src",
+    "skill",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
-    "test": "node --test --test-concurrency=1 test/unit/ test/e2e/",
-    "test:unit": "node --test test/unit/",
-    "test:e2e": "node --test --test-concurrency=1 test/e2e/"
+    "test": "node --test --test-concurrency=1 \"test/unit/*.test.js\" \"test/mock/*.test.js\" \"test/e2e/*.test.js\"",
+    "test:unit": "node --test \"test/unit/*.test.js\"",
+    "test:mock": "node --test \"test/mock/*.test.js\"",
+    "test:e2e": "node --test --test-concurrency=1 \"test/e2e/*.test.js\""
   },
   "dependencies": {
     "playwright": "^1.65.2"

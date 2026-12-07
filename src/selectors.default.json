@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "paths": {
+    "login": "/accounts/login/",
+    "comments": "/your_activity/interactions/comments",
+    "likes": "/your_activity/interactions/likes"
+  },
+  "sessionCookie": "sessionid",
+  "selectButton": { "css": "span", "text": "Select" },
+  "itemCheckbox": { "css": "div[style*=\"circle__outline\"]" },
+  "actionButton": {
+    "comments": { "css": "span", "text": "Delete" },
+    "likes": { "css": "span", "text": "Unlike" }
+  },
+  "confirmButton": {
+    "comments": { "css": "div[role=\"dialog\"] button", "text": "Delete" },
+    "likes": { "css": "div[role=\"dialog\"] button", "text": "Unlike" }
+  },
+  "emptyState": {
+    "comments": [
+      { "css": "span", "text": "You haven't commented on anything" },
+      { "css": "span", "text": "No results" }
+    ],
+    "likes": [
+      { "css": "span", "text": "You haven't liked anything" },
+      { "css": "span", "text": "No results" }
+    ]
+  },
+  "errorDialog": { "css": "div[role=\"dialog\"]", "contains": "There was a problem" },
+  "errorDialogOk": { "css": "div[role=\"dialog\"] button", "text": "OK" }
+}
