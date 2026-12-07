@@ -304,6 +304,45 @@ test('an empty page at the start finishes immediately', async () => {
   });
 });
 
+test('an empty state right after entering select mode finishes done, not selector_failed', async () => {
+  const html = `<!doctype html>
+<html>
+<body>
+<header><span id="select">Select</span></header>
+<main><div id="list"></div></main>
+<script>
+document.getElementById('select').addEventListener('click', function () {
+  this.textContent = 'Cancel';
+  const empty = document.createElement('span');
+  empty.textContent = "You haven't commented on anything";
+  document.getElementById('list').appendChild(empty);
+});
+</script>
+</body>
+</html>`;
+
+  await withPage(html, async (page) => {
+    const snapshotCalls = [];
+    const events = [];
+    const result = await runWipe(page, wipeOptions({
+      timeoutMs: 500,
+      delayMs: 10,
+      saveSnapshot: async (args) => {
+        snapshotCalls.push(args);
+        return '/tmp/snapshot';
+      },
+      onEvent: (event) => events.push(event),
+    }));
+
+    assert.equal(result.status, 'done');
+    assert.equal(result.reason, 'empty');
+    assert.equal(result.total, 0);
+    assert.equal(snapshotCalls.length, 0);
+    assert.equal(events.some((event) => event.event === 'selector_failed'), false);
+    assert.match(await page.textContent('#list'), /You haven't commented on anything/);
+  });
+});
+
 test('a rate limit stops with status rate_limited and adds nothing to the total', async () => {
   await withPage(mockHtml({ items: 3, rateLimitAfter: 0 }), async (page) => {
     const events = [];

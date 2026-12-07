@@ -45,11 +45,9 @@ const activityHtml = ({ mode, variant, actionText, emptyText, renderDelayMs }) =
 <title>Mock Instagram</title>
 </head>
 <body>
-<header>
-<span id="mock-select">${selectLabel}</span>
-</header>
+<header></header>
 <main>
-<div id="mock-list"></div>
+<div id="mock-list"><span id="mock-loading">Loading</span></div>
 </main>
 <div id="mock-dialog" role="dialog" style="display:none"></div>
 <script>
@@ -60,7 +58,6 @@ const activityHtml = ({ mode, variant, actionText, emptyText, renderDelayMs }) =
   var selectLabel = '${selectLabel}';
   var renderDelay = ${renderDelayMs};
 
-  var selectButton = document.getElementById('mock-select');
   var listEl = document.getElementById('mock-list');
   var dialogEl = document.getElementById('mock-dialog');
 
@@ -79,6 +76,24 @@ const activityHtml = ({ mode, variant, actionText, emptyText, renderDelayMs }) =
     return 'mask-image: url("' + image + '"); width: 24px; height: 24px; background-color: rgb(0, 0, 0);';
   }
 
+  function ensureSelectButton() {
+    var span = document.getElementById('mock-select');
+    if (!span) {
+      span = document.createElement('span');
+      span.id = 'mock-select';
+      span.addEventListener('click', function () {
+        if (selectMode) { exitSelectMode(); } else { enterSelectMode(); }
+      });
+      document.querySelector('header').appendChild(span);
+    }
+    span.textContent = selectMode ? 'Cancel' : selectLabel;
+  }
+
+  function removeSelectButton() {
+    var span = document.getElementById('mock-select');
+    if (span) { span.remove(); }
+  }
+
   function renderRows(items) {
     listEl.innerHTML = '';
     currentItems = items;
@@ -90,7 +105,7 @@ const activityHtml = ({ mode, variant, actionText, emptyText, renderDelayMs }) =
       emptyEl.textContent = emptyText;
       listEl.appendChild(emptyEl);
       selectMode = false;
-      selectButton.remove();
+      removeSelectButton();
     } else {
       for (var i = 0; i < items.length; i++) {
         var row = document.createElement('div');
@@ -107,6 +122,7 @@ const activityHtml = ({ mode, variant, actionText, emptyText, renderDelayMs }) =
         }
         listEl.appendChild(row);
       }
+      ensureSelectButton();
     }
     updateFooter();
   }
@@ -150,17 +166,6 @@ const activityHtml = ({ mode, variant, actionText, emptyText, renderDelayMs }) =
   function enterSelectMode() {
     selectMode = true;
     selected = [];
-    var existingSelect = document.getElementById('mock-select');
-    if (existingSelect) {
-      existingSelect.textContent = 'Cancel';
-    } else {
-      var header = document.querySelector('header');
-      var newSpan = document.createElement('span');
-      newSpan.id = 'mock-select';
-      newSpan.textContent = 'Cancel';
-      header.appendChild(newSpan);
-      selectButton = newSpan;
-    }
     if (currentItems.length > 0) {
       renderRows(currentItems);
     } else {
@@ -171,10 +176,6 @@ const activityHtml = ({ mode, variant, actionText, emptyText, renderDelayMs }) =
   function exitSelectMode() {
     selectMode = false;
     selected = [];
-    var existingSelect = document.getElementById('mock-select');
-    if (existingSelect) {
-      existingSelect.textContent = selectLabel;
-    }
     renderRows(currentItems);
   }
 
@@ -215,10 +216,6 @@ const activityHtml = ({ mode, variant, actionText, emptyText, renderDelayMs }) =
       dialogEl.innerHTML = ERROR_HTML;
     });
   }
-
-  selectButton.addEventListener('click', function () {
-    if (selectMode) { exitSelectMode(); } else { enterSelectMode(); }
-  });
 
   document.body.addEventListener('click', function (event) {
     var target = event.target;

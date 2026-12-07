@@ -114,22 +114,26 @@ async function waitForReady(page, { selectors, mode, delayMs, timeoutMs, sleep }
   return 'missing';
 }
 
-async function waitForCheckbox(page, lookup, { delayMs, timeoutMs, sleep }) {
+async function waitForCheckbox(page, lookup, { emptyLookups, delayMs, timeoutMs, sleep }) {
   const polls = attemptCount(timeoutMs, delayMs);
   for (let poll = 0; poll < polls; poll += 1) {
+    if (await matchesAny(page, emptyLookups)) {
+      return 'empty';
+    }
     if ((await safeCount(page, lookup)) > 0) {
-      return true;
+      return 'found';
     }
     if (poll < polls - 1) {
       await sleep(delayMs);
     }
   }
-  return false;
+  return 'missing';
 }
 
-async function selectItems(page, lookup, { batch, delayMs, timeoutMs, sleep }) {
-  if (!(await waitForCheckbox(page, lookup, { delayMs, timeoutMs, sleep }))) {
-    return 0;
+async function selectItems(page, lookup, { emptyLookups, batch, delayMs, timeoutMs, sleep }) {
+  const waited = await waitForCheckbox(page, lookup, { emptyLookups, delayMs, timeoutMs, sleep });
+  if (waited !== 'found') {
+    return { selected: 0, empty: waited === 'empty' };
   }
 
   let selected = 0;
@@ -148,7 +152,7 @@ async function selectItems(page, lookup, { batch, delayMs, timeoutMs, sleep }) {
     await sleep(delayMs);
   }
 
-  return selected;
+  return { selected, empty: false };
 }
 
 export async function runWipe(page, {
@@ -236,7 +240,17 @@ export async function runWipe(page, {
     }
     await sleep(delayMs);
 
-    const selected = await selectItems(page, selectors.itemCheckbox, { batch: batchSize, delayMs, timeoutMs, sleep });
+    const picked = await selectItems(page, selectors.itemCheckbox, {
+      emptyLookups: selectors.emptyState[mode],
+      batch: batchSize,
+      delayMs,
+      timeoutMs,
+      sleep,
+    });
+    if (picked.empty) {
+      return { status: 'done', total, reason: 'empty' };
+    }
+    const selected = picked.selected;
     if (selected === 0) {
       if (await matchesAny(page, selectors.errorDialog)) {
         if ((await rateLimit()) === 'stop') {
