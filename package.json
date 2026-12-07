@@ -1,0 +1,21 @@
+{
+  "name": "instagram-clear",
+  "version": "0.1.0",
+  "description": "Bulk-remove your own Instagram comments and likes from the Your Activity pages. Works with any coding agent, or with none.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "instagram-clear": "bin/instagram-clear.js",
+    "igclear": "bin/instagram-clear.js"
+  },
+  "files": ["bin", "src", "skill", "README.md", "LICENSE"],
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test --test-concurrency=1 test/unit/ test/e2e/",
+    "test:unit": "node --test test/unit/",
+    "test:e2e": "node --test --test-concurrency=1 test/e2e/"
+  },
+  "dependencies": {
+    "playwright": "^1.65.2"
+  }
+}
