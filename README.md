@@ -150,7 +150,7 @@ With `--json`, stdout carries only JSON lines, one event each. Nothing else is w
 {"event":"dry_run","mode":"comments","selected":20}
 {"event":"done","mode":"comments","total":40,"reason":"empty"}
 {"event":"login_ok"}
-{"event":"doctor","loggedIn":true,"ok":true,"checks":[{"page":"comments","key":"selectButton","ok":true,"count":1}]}
+{"event":"doctor","loggedIn":true,"ok":true,"checks":[{"page":"comments","key":"selectButton","ok":true,"count":1},{"page":"comments","key":"emptyState[0]","ok":false,"count":0}]}
 {"event":"error","message":"..."}
 ```
 
@@ -213,7 +213,7 @@ The snapshot folder contains:
 - `screenshot.png`: a full-page screenshot
 - `report.json`: `{ time, url, mode, step, key, lookup, message, selectorsVersion, toolVersion }`
 
-`lookup` is the lookup object that failed. If screenshot or HTML capture itself failed, `report.json` is still written and records the capture error.
+`lookup` is the lookup object that failed. If screenshot or HTML capture itself failed, `report.json` is still written and records the capture error in `captureErrors: [{ part, message }]`.
 
 In human mode, the message after a selector failure names the snapshot folder and failed key. It says to fix the lookup in `<home>/selectors.json`, run `instagram-clear selectors init` first, and run the command again.
 

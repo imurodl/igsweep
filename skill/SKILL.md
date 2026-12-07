@@ -36,7 +36,7 @@ Every event has `event` and `time` (ISO string). Events:
 {"event":"dry_run","mode":"comments","selected":20}
 {"event":"done","mode":"comments","total":40,"reason":"empty"}
 {"event":"login_ok"}
-{"event":"doctor","loggedIn":true,"ok":true,"checks":[{"page":"comments","key":"selectButton","ok":true,"count":1}]}
+{"event":"doctor","loggedIn":true,"ok":true,"checks":[{"page":"comments","key":"selectButton","ok":true,"count":1},{"page":"comments","key":"emptyState[0]","ok":false,"count":0}]}
 {"event":"error","message":"..."}
 ```
 
