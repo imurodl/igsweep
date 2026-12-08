@@ -1,0 +1,8 @@
+# igsweep
+
+> Bulk delete all your Instagram comments and unlike all posts from the command line. Agent-friendly, self-repairing selectors.
+
+- [README.md](./README.md)
+- [skill/SKILL.md](./skill/SKILL.md)
+- [docs/SPEC.md](./docs/SPEC.md)
+- [src/selectors.default.json](./src/selectors.default.json)

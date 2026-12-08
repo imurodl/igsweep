@@ -1,19 +1,19 @@
 {
-  "name": "instagram-clear",
+  "name": "igsweep",
   "version": "0.1.0",
-  "description": "Bulk-remove your own Instagram comments and likes from the Your Activity pages. Works with any coding agent, or with none.",
+  "description": "Bulk delete all your Instagram comments and unlike all posts from the command line. Agent-friendly, self-repairing selectors.",
   "type": "module",
   "license": "MIT",
   "bin": {
-    "instagram-clear": "bin/instagram-clear.js",
-    "igclear": "bin/instagram-clear.js"
+    "igsweep": "bin/igsweep.js"
   },
   "files": [
     "bin",
     "src",
     "skill",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "llms.txt"
   ],
   "engines": {
     "node": ">=20"
@@ -26,5 +26,31 @@
   },
   "dependencies": {
     "playwright": "^1.65.2"
-  }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/imurodl/igsweep.git"
+  },
+  "homepage": "https://github.com/imurodl/igsweep#readme",
+  "bugs": {
+    "url": "https://github.com/imurodl/igsweep/issues"
+  },
+  "keywords": [
+    "instagram",
+    "delete-instagram-comments",
+    "unlike-all",
+    "bulk-delete",
+    "remove-likes",
+    "instagram-privacy",
+    "activity-cleaner",
+    "playwright",
+    "cli",
+    "automation",
+    "ai-agent",
+    "agent-skill",
+    "claude-code",
+    "codex",
+    "cursor",
+    "self-repairing"
+  ]
 }

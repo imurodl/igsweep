@@ -18,7 +18,7 @@ after(async () => {
 });
 
 async function tempHome(t) {
-  const dir = await mkdtemp(path.join(os.tmpdir(), 'instagram-clear-snapshot-'));
+  const dir = await mkdtemp(path.join(os.tmpdir(), 'igsweep-'));
   t.after(async () => {
     await rm(dir, { recursive: true, force: true });
   });

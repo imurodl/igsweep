@@ -13,7 +13,7 @@ import { saveSnapshot } from './snapshot.js';
 const packageJson = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'));
 export const TOOL_VERSION = packageJson.version;
 
-const HELP = `Usage: instagram-clear <command> [options]
+const HELP = `Usage: igsweep <command> [options]
 
 Commands:
   login                 open the browser so you can sign in, then close
@@ -229,8 +229,8 @@ function usageError(error, argv, { stdout, stderr }) {
     stdout.write(`${JSON.stringify({ event: 'error', time: new Date().toISOString(), message })}\n`);
     return;
   }
-  stderr.write(`instagram-clear: ${message}\n`);
-  stderr.write('Run "instagram-clear --help" for usage.\n');
+  stderr.write(`igsweep: ${message}\n`);
+  stderr.write('Run "igsweep --help" for usage.\n');
 }
 
 function urlPath(urlString) {

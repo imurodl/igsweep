@@ -25,14 +25,14 @@ function capture({ isTTY = false } = {}) {
 }
 
 async function tempHome(t) {
-  const dir = await mkdtemp(path.join(os.tmpdir(), 'instagram-clear-cli-'));
-  const previous = process.env.INSTAGRAM_CLEAR_HOME;
-  process.env.INSTAGRAM_CLEAR_HOME = dir;
+  const dir = await mkdtemp(path.join(os.tmpdir(), 'igsweep-'));
+  const previous = process.env.IGSWEEP_HOME;
+  process.env.IGSWEEP_HOME = dir;
   t.after(async () => {
     if (previous === undefined) {
-      delete process.env.INSTAGRAM_CLEAR_HOME;
+      delete process.env.IGSWEEP_HOME;
     } else {
-      process.env.INSTAGRAM_CLEAR_HOME = previous;
+      process.env.IGSWEEP_HOME = previous;
     }
     await rm(dir, { recursive: true, force: true });
   });
@@ -155,7 +155,7 @@ test('--help prints usage and exits 0', async () => {
   await main(['--help'], output.io);
 
   assert.equal(process.exitCode, 0);
-  assert.match(output.stdout(), /^Usage: instagram-clear/);
+  assert.match(output.stdout(), /^Usage: igsweep/);
   assert.equal(output.stderr(), '');
 });
 

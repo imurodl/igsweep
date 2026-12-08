@@ -7,7 +7,7 @@ import { chromium } from 'playwright';
 import { startMockServer } from '../mock/server.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
-export const CLI_BIN = path.join(ROOT, 'bin', 'instagram-clear.js');
+export const CLI_BIN = path.join(ROOT, 'bin', 'igsweep.js');
 
 export function cliArgs(baseUrl, extra = []) {
   return [
@@ -22,7 +22,7 @@ export function cliArgs(baseUrl, extra = []) {
 }
 
 export async function makeHome() {
-  return mkdtemp(path.join(tmpdir(), 'instagram-clear-e2e-'));
+  return mkdtemp(path.join(tmpdir(), 'igsweep-'));
 }
 
 export async function cleanupHome(home) {
@@ -49,7 +49,7 @@ export async function seedSession(home, baseUrl) {
 
 export async function runCli(args, { home, timeoutMs = 120000 } = {}) {
   const child = spawn(process.execPath, [CLI_BIN, ...args], {
-    env: { ...process.env, INSTAGRAM_CLEAR_HOME: home },
+    env: { ...process.env, IGSWEEP_HOME: home },
     stdio: ['pipe', 'pipe', 'pipe'],
   });
   child.stdin.end();
@@ -64,7 +64,7 @@ export async function runCli(args, { home, timeoutMs = 120000 } = {}) {
   const code = await new Promise((resolve, reject) => {
     const timer = setTimeout(() => {
       child.kill('SIGKILL');
-      reject(new Error(`instagram-clear did not exit within ${timeoutMs}ms`));
+      reject(new Error(`igsweep did not exit within ${timeoutMs}ms`));
     }, timeoutMs);
     child.on('error', (error) => {
       clearTimeout(timer);

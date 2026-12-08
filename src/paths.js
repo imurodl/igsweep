@@ -2,11 +2,11 @@ import os from 'node:os';
 import path from 'node:path';
 
 export function homeDir(env = process.env) {
-  const override = env.INSTAGRAM_CLEAR_HOME;
+  const override = env.IGSWEEP_HOME;
   if (typeof override === 'string' && override.trim() !== '') {
     return path.resolve(override);
   }
-  return path.join(os.homedir(), '.instagram-clear');
+  return path.join(os.homedir(), '.igsweep');
 }
 
 export function profileDir(home = homeDir()) {

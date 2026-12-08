@@ -10,10 +10,10 @@ import {
   snapshotStamp,
 } from '../../src/paths.js';
 
-test('INSTAGRAM_CLEAR_HOME overrides the default home', () => {
-  assert.equal(homeDir({ INSTAGRAM_CLEAR_HOME: '/tmp/igc-home' }), '/tmp/igc-home');
-  assert.equal(homeDir({ INSTAGRAM_CLEAR_HOME: '' }), path.join(os.homedir(), '.instagram-clear'));
-  assert.equal(homeDir({}), path.join(os.homedir(), '.instagram-clear'));
+test('IGSWEEP_HOME overrides the default home', () => {
+  assert.equal(homeDir({ IGSWEEP_HOME: '/tmp/igc-home' }), '/tmp/igc-home');
+  assert.equal(homeDir({ IGSWEEP_HOME: '' }), path.join(os.homedir(), '.igsweep'));
+  assert.equal(homeDir({}), path.join(os.homedir(), '.igsweep'));
 });
 
 test('data locations sit under the home directory', () => {

@@ -1,4 +1,4 @@
-# instagram-clear: build spec
+# igsweep: build spec
 
 This file is the contract between the parts of the project. If you are implementing one part, follow the names, paths, flags, exit codes and DOM shapes here exactly, because another part is being written against the same text at the same time.
 
@@ -24,7 +24,7 @@ It replaces a Selenium script (`kennethkn/instagram-activities-wipe`, MIT) that 
 
 | Path | Owner |
 | --- | --- |
-| `bin/instagram-clear.js`, `src/**`, `test/unit/**` | core agent |
+| `bin/igsweep.js`, `src/**`, `test/unit/**` | core agent |
 | `test/mock/**` | mock-site agent |
 | `README.md`, `LICENSE`, `skill/SKILL.md` | docs agent |
 | `test/e2e/**` | written later, after the first three are done |
@@ -34,7 +34,7 @@ Only touch files you own. Do not run `git commit`.
 ## Source layout (core agent)
 
 ```
-bin/instagram-clear.js   shebang entry; imports src/cli.js and calls main(process.argv.slice(2))
+bin/igsweep.js   shebang entry; imports src/cli.js and calls main(process.argv.slice(2))
 src/cli.js               export async function main(argv): parses args, dispatches, sets process.exitCode
 src/paths.js             data directory locations
 src/selectors.js         load, merge and validate the selector config
@@ -49,7 +49,7 @@ src/events.js            the event emitter used for human logs and --json output
 
 ## Data directory
 
-Default `~/.instagram-clear`. The environment variable `INSTAGRAM_CLEAR_HOME` overrides it (tests rely on this).
+Default `~/.igsweep`. The environment variable `IGSWEEP_HOME` overrides it (tests rely on this).
 
 ```
 <home>/profile/            browser profile (holds the Instagram login)
@@ -60,14 +60,14 @@ Default `~/.instagram-clear`. The environment variable `INSTAGRAM_CLEAR_HOME` ov
 ## Commands
 
 ```
-instagram-clear login                 open the browser so the user can sign in, then close
-instagram-clear comments [options]    delete the user's comments
-instagram-clear likes [options]       unlike everything the user liked
-instagram-clear doctor [options]      check login and every lookup on both pages; changes nothing
-instagram-clear selectors path        print the path of the user override file
-instagram-clear selectors show        print the merged selector config as JSON
-instagram-clear selectors init        write the defaults to the user override file if it does not exist
-instagram-clear --help | --version
+igsweep login                 open the browser so the user can sign in, then close
+igsweep comments [options]    delete the user's comments
+igsweep likes [options]       unlike everything the user liked
+igsweep doctor [options]      check login and every lookup on both pages; changes nothing
+igsweep selectors path        print the path of the user override file
+igsweep selectors show        print the merged selector config as JSON
+igsweep selectors init        write the defaults to the user override file if it does not exist
+igsweep --help | --version
 ```
 
 ### Options
@@ -99,13 +99,13 @@ Removal cannot be undone, so `comments` and `likes` ask `This permanently remove
 | 0 | ok | finished: nothing left, `--max` reached, dry run done, doctor all good, login succeeded |
 | 1 | error | unexpected failure |
 | 2 | usage | bad arguments, or confirmation missing or declined |
-| 3 | not_logged_in | the profile has no Instagram session, or login timed out; run `instagram-clear login` |
+| 3 | not_logged_in | the profile has no Instagram session, or login timed out; run `igsweep login` |
 | 4 | selector_failed | a lookup found nothing within the timeout; a snapshot was saved |
 | 5 | rate_limited | Instagram refused removals and `--on-rate-limit` is `stop` |
 
 ### Output
 
-Human mode: progress lines go to stderr, prefixed `instagram-clear: `. The final summary line goes to stdout.
+Human mode: progress lines go to stderr, prefixed `igsweep: `. The final summary line goes to stdout.
 
 `--json` mode: stdout carries only JSON lines, one event each, every one with `event` and `time` (ISO string). Nothing else is written to stdout. Events:
 
@@ -228,7 +228,7 @@ Selector failure: call `saveSnapshot`, emit `selector_failed` with the key, step
 - `screenshot.png`: full page screenshot
 - `report.json`: `{ time, url, mode, step, key, lookup, message, selectorsVersion, toolVersion }` where `lookup` is the lookup object that failed
 
-If the screenshot or HTML capture itself throws, still write `report.json` and record the capture error in it. The human-mode message after a selector failure names the snapshot folder, the failed key, and says to fix the lookup in `<home>/selectors.json` (run `instagram-clear selectors init` first) and run the command again.
+If the screenshot or HTML capture itself throws, still write `report.json` and record the capture error in it. The human-mode message after a selector failure names the snapshot folder, the failed key, and says to fix the lookup in `<home>/selectors.json` (run `igsweep selectors init` first) and run the command again.
 
 ## doctor
 
@@ -277,6 +277,6 @@ Include `test/mock/mock.test.js` (node:test, Playwright bundled Chromium, headle
 
 ## Docs (docs agent)
 
-- `README.md`: what it does, a plain warning that removal is permanent and that Instagram's terms do not allow automation (use on your own account at your own risk), install (`npm install -g instagram-clear`, or `npx instagram-clear`, and running from a clone), quick start (`login`, `comments --dry-run`, `comments`, `likes`), the options table, exit codes, how the selector file works and how to repair it after Instagram changes its page, using it from an agent, rate limits, non-English accounts, where data is stored and that snapshots contain the user's own page content and should not be shared publicly, troubleshooting, credit to `kennethkn/instagram-activities-wipe` as the inspiration, license.
+- `README.md`: what it does, a plain warning that removal is permanent and that Instagram's terms do not allow automation (use on your own account at your own risk), install (`npm install -g igsweep`, or `npx igsweep`, and running from a clone), quick start (`login`, `comments --dry-run`, `comments`, `likes`), the options table, exit codes, how the selector file works and how to repair it after Instagram changes its page, using it from an agent, rate limits, non-English accounts, where data is stored and that snapshots contain the user's own page content and should not be shared publicly, troubleshooting, credit to `kennethkn/instagram-activities-wipe` as the inspiration, license.
 - `LICENSE`: MIT, `Copyright (c) 2026 Murod Mirzaliev`.
-- `skill/SKILL.md`: an agent skill file with YAML frontmatter (`name: instagram-clear`, `description:` saying when to use it). It tells any agent how to operate the tool: check login with `doctor --json`, ask the user to sign in themselves with `login` (the agent never handles credentials), always get the user's explicit go-ahead before a non-dry run and only then pass `--yes`, run with `--json` and read the events, what each exit code means and what to do next, and the repair procedure for exit code 4: read `report.json`, open `screenshot.png` and `page.html` from the snapshot, find the element that now plays the failed role, write the new lookup to the user override file, verify with `doctor` and `--dry-run`, then resume. It must also say: never loop faster after a rate limit, and stop and report to the user after two failed repair attempts.
+- `skill/SKILL.md`: an agent skill file with YAML frontmatter (`name: igsweep`, `description:` saying when to use it). It tells any agent how to operate the tool: check login with `doctor --json`, ask the user to sign in themselves with `login` (the agent never handles credentials), always get the user's explicit go-ahead before a non-dry run and only then pass `--yes`, run with `--json` and read the events, what each exit code means and what to do next, and the repair procedure for exit code 4: read `report.json`, open `screenshot.png` and `page.html` from the snapshot, find the element that now plays the failed role, write the new lookup to the user override file, verify with `doctor` and `--dry-run`, then resume. It must also say: never loop faster after a rate limit, and stop and report to the user after two failed repair attempts.

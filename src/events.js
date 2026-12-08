@@ -19,7 +19,7 @@ export function createEvents({
 
   function log(text) {
     for (const line of String(text).split('\n')) {
-      write(stderr, `instagram-clear: ${line}`);
+      write(stderr, `igsweep: ${line}`);
     }
   }
 
@@ -57,14 +57,14 @@ export function createEvents({
           log('no snapshot could be saved');
         }
         if (home) {
-          log(`fix the lookup in ${selectorsFile(home)} (run "instagram-clear selectors init" first), then run the command again`);
+          log(`fix the lookup in ${selectorsFile(home)} (run "igsweep selectors init" first), then run the command again`);
         } else {
-          log('fix the lookup in your selectors override file (run "instagram-clear selectors init" first), then run the command again');
+          log('fix the lookup in your selectors override file (run "igsweep selectors init" first), then run the command again');
         }
         break;
       }
       case 'not_logged_in':
-        summary('Not logged in. Run "instagram-clear login" and try again.');
+        summary('Not logged in. Run "igsweep login" and try again.');
         break;
       case 'dry_run':
         dryRunSelected = data.selected;
